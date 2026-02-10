@@ -1,0 +1,36 @@
+import CoreConcept from "./CoreConcept.jsx";
+import { CORE_CONCEPTS } from "../data.js";
+
+export default function CoreConcepts() {
+    return (
+        <section id="core-concepts">
+            <h2>Core Concepts</h2>
+            {/* <ul>
+              <CoreConcept
+                  title={CORE_CONCEPTS[0].title}
+                  description={CORE_CONCEPTS[0].description}
+                  image={CORE_CONCEPTS[0].image}
+                />
+                this is attributes are props, and it can be any name as you like
+                this is better way to write the props, if given object data has same key as a declared component
+                <CoreConcept {...CORE_CONCEPTS[1]} />
+                <CoreConcept
+                  title={CORE_CONCEPTS[2].title}
+                  description={CORE_CONCEPTS[2].description}
+                  image={CORE_CONCEPTS[2].image}
+                />
+                <CoreConcept {...CORE_CONCEPTS[3]} />
+            </ul> */}
+
+            {/* above method get breakes when data source changed, so.. */}
+            
+            <ul>
+                {CORE_CONCEPTS.map((conceptItem) => {
+                    return (
+                        <CoreConcept key={conceptItem.title} {...conceptItem} />
+                    );
+                })}
+            </ul>
+        </section>
+    );
+}
